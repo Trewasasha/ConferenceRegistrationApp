@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2.ParticipantsListPage"
+             Title="Список участников">
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="ParticipantTemplate">
+            <ViewCell>
+                <SwipeView>
+                    <SwipeView.RightItems>
+                        <SwipeItems>
+                            <SwipeItem Text="Удалить"
+                                       BackgroundColor="#EF5350"
+                                       Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteParticipantCommand}"
+                                       CommandParameter="{Binding .}"/>
+                        </SwipeItems>
+                    </SwipeView.RightItems>
+                    
+                    <Frame Margin="10,5" 
+                           Padding="15" 
+                           CornerRadius="10"
+                           BackgroundColor="#F5F5F5"
+                           BorderColor="#E0E0E0">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <StackLayout Grid.Column="0" Spacing="5">
+                                <Label Text="{Binding FullName}" 
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="#212121"/>
+                                <Label Text="{Binding Organization, StringFormat='Организация: {0}'}" 
+                                       FontSize="13"
+                                       TextColor="#616161"/>
+                                <Label Text="{Binding Position, StringFormat='Должность: {0}'}" 
+                                       FontSize="13"
+                                       TextColor="#616161"/>
+                                <StackLayout Orientation="Horizontal" Spacing="15">
+                                    <Label Text="{Binding Email}" 
+                                           FontSize="12"
+                                           TextColor="#2196F3"/>
+                                    <Label Text="{Binding Phone}" 
+                                           FontSize="12"
+                                           TextColor="#2196F3"/>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal" Spacing="15">
+                                    <Label Text="{Binding BirthDate, StringFormat='Дата рождения: {0:dd.MM.yyyy}'}" 
+                                           FontSize="12"
+                                           TextColor="#757575"/>
+                                    <Label Text="{Binding Age, StringFormat='Возраст: {0} лет'}" 
+                                           FontSize="12"
+                                           TextColor="#757575"/>
+                                </StackLayout>
+                                <Label Text="{Binding RegistrationDate, StringFormat='Зарегистрирован: {0:dd.MM.yyyy HH:mm}'}" 
+                                       FontSize="11"
+                                       TextColor="#9E9E9E"
+                                       Margin="0,5,0,0"/>
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </SwipeView>
+            </ViewCell>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*, Auto">
+        <!-- Список участников -->
+        <ListView Grid.Row="0"
+                  ItemsSource="{Binding Participants}"
+                  ItemTemplate="{StaticResource ParticipantTemplate}"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="None"
+                  IsVisible="{Binding IsListEmpty, Converter={StaticResource InverseBooleanConverter}}">
+        </ListView>
+
+        <!-- Сообщение о пустом списке -->
+        <StackLayout Grid.Row="0"
+                     IsVisible="{Binding IsListEmpty}"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center">
+            <Label Text="📋"
+                   FontSize="64"
+                   HorizontalOptions="Center"/>
+            <Label Text="{Binding EmptyMessage}"
+                   FontSize="16"
+                   TextColor="#757575"
+                   HorizontalOptions="Center"/>
+        </StackLayout>
+
+        <!-- Кнопки управления -->
+        <StackLayout Grid.Row="1" 
+                     Padding="20" 
+                     Spacing="10"
+                     BackgroundColor="White">
+            <Button Text="Очистить список"
+                    Command="{Binding ClearAllCommand}"
+                    BackgroundColor="#EF5350"
+                    TextColor="White"
+                    CornerRadius="5"
+                    HeightRequest="45"/>
+            
+            <Button Text="Назад к регистрации"
+                    Command="{Binding BackToRegistrationCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    CornerRadius="5"
+                    HeightRequest="45"/>
+        </StackLayout>
+    </Grid>
+
+</ContentPage>
